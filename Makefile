@@ -2,21 +2,11 @@ VENV_DIR := venv
 PYTHON := $(VENV_DIR)/bin/python
 ACTIVATE := source $(VENV_DIR)/bin/activate
 
-# The Kindle Publishing Guidelines recommend -c2 (huffdic compression),
-# but it is excruciatingly slow. That's why -c1 is selected by default.
-# Compression currently is not officially supported by Kindle Previewer according to the documentation
-COMPRESSION ?= 1
-
 # Sets the max sentences per entry
-# If there are too many sentences for the combined dictionary,
-# it will not build (exceeds 650MB size limit). The amount is limited to 0 in this makefile for the combined.mobi
 SENTENCES ?= 5
 
 # This flag determines wheter only good and verified sentences are used in the
 # dictionary. Set it to TRUE if you only want those sentences.
-# It is only used by jmdict.mobi
-# It is ignored bei combined.mobi. There it is always true
-# This is due to size constraints.
 ONLY_CHECKED_SENTENCES ?= FALSE
 
 # If true adds pronunciations to entries. The combined dictionary ignores this flag due to size constraints
