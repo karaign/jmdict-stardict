@@ -25,6 +25,13 @@ and example sentences, aren't updated regularly and aren't easy to customize or 
 This is generated using a Python script and the latest JMDict data,
 making it simple to keep up to date or customize.
 
+Screenshots
+-----------
+
+| ![](./screenshots/hirugohan.png) | ![](./screenshots/baka.png) |
+| -----                            | -----                       |
+
+
 Download
 --------
 
@@ -47,15 +54,6 @@ make combined
 You can change the variables in the `Makefile`
 to customize things like the number of example sentences
 per entry, or whether to include pitch accent.
-
-To do
------
-
- [-] Add screenshots
-
- [-] Provide ready-to-use builds
-
- [-] Improve KOReader CSS
 
 
 Credits
