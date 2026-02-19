@@ -1,3 +1,4 @@
+SHELL := /bin/bash
 VENV_DIR := venv
 PYTHON := $(VENV_DIR)/bin/python
 ACTIVATE := source $(VENV_DIR)/bin/activate
@@ -30,6 +31,9 @@ endif
 venv:
 	@test -d $(VENV_DIR) || python3 -m venv $(VENV_DIR)
 	@$(ACTIVATE) && pip install -r requirements.txt
+	if [[ $(FORMAT) == "slob" ]]; then \
+		$(ACTIVATE) && pip install --no-binary=:pyicu: pyicu ; \
+	fi
 
 all: jmdict jmnedict combined
 

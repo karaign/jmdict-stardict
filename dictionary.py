@@ -27,7 +27,7 @@ from html import escape
 from datetime import date
 from io import StringIO
 from shutil import copy
-from os import makedirs
+from os import makedirs, path
 
 from kana import *
 from pronunciation import format_pronunciations
@@ -168,6 +168,9 @@ def write_index(
         # Write HTML into a text buffer
         stream = StringIO()
 
+        if format != 'stardict':
+            stream.write('<link rel="stylesheet" href="~/css/style.css" type="text/css">\n')
+
         assert entry.readings
         if respect_re_restr:
             special_readings = {}
@@ -251,8 +254,11 @@ def write_index(
 
     if format == 'stardict':
         glossary.write(f'{output_dir}/{dictionary_file_name}.ifo', format='StardictMergeSyns')
-    elif format == 'slob':
-        glossary.write(f'{output_dir}/{dictionary_file_name}.slob', format='aard2_slob')
+        copy('style.css', f'{output_dir}/{dictionary_file_name}.css')
 
-    copy('style.css', f'{output_dir}/{dictionary_file_name}.css')
+    elif format == 'slob':
+        with open('style.css', 'rb') as css:
+            glossary.addEntry(glossary.newDataEntry("css/style.css", css.read()))
+
+        glossary.write(f'./out/{dictionary_file_name}.slob', format='Aard2Slob', content_type='text/html', version_info='true')
 
