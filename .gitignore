@@ -17,3 +17,4 @@ kindlegen
 __pycache__/
 screenshots/.DS_Store
 JMdict_e
+.DS_Store
