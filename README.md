@@ -45,26 +45,35 @@ Will be available as soon as I figure out GitHub Actions.
 Build
 -----
 
-Requires `python`, `pip`, `wget`.
+On Debian, the following packages are required:
+`build-essential python3 python3-venv wget`
+
+To build the slob version, you also need:
+`python3-dev pkg-config libicu-dev`
 
 ```sh
 # General dictionary:
-make jmdict
+make jmdict FORMAT=STARDICT
 # Name dictionary:
-make jmnedict
+make jmnedict FORMAT=STARDICT
 # Both combined in one dictionary:
-make combined
+make combined FORMAT=STARDICT
+
+# Build slob version
+make jmdict FORMAT=SLOB
+
+# Build stardict version w/o example sentences
+make jmdict FORMAT=STARDICT SENTENCES=0
 ```
 
-You can change the variables in the `Makefile`
-to customize things like the number of example sentences
-per entry, or whether to include pitch accent.
+Consult the `Makefile` for other available variables.
 
 To do
 -----
 
 - Furigana in example sentences
 - Kanji dictionary
+- Support for Russian via Rowadai(?)
 - Better build script
 
 
