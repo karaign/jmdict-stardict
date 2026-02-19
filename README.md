@@ -1,29 +1,34 @@
-jmdict-stardict
+jmpolydict
 =====
 
 What is this?
 -------------
 
-This is a **Japanese-English dictionary** in the Stardict format based on the
-[JMdict](http://www.edrdg.org/jmdict/j_jmdict.html)
-and [JMnedict](https://www.edrdg.org/enamdict/enamdict_doc.html)
-and [Tatoeba](https://tatoeba.org/) databases.
-It is intended for use with [KOReader](https://koreader.rocks) or any other E-reader software
-that supports Stardict dictionaries. It includes **pitch accent** information and
-**example sentences** and supports **lookup of inflected verbs**.
+This is a **Japanese-English dictionary** based on 
+[JMdict](http://www.edrdg.org/jmdict/j_jmdict.html),
+[JMnedict](https://www.edrdg.org/enamdict/enamdict_doc.html)
+and the [Tatoeba](https://tatoeba.org/) database.
+It is meant to provide a consistent, learner-friendly and up-to-date
+experience across different formats.
 
 It is a fork of [jmdict-kindle](https://github.com/jmdict-kindle/jmdict-kindle),
-leveraging [PyGlossary](https://github.com/ilius/pyglossary/) to adapt it to the
-Stardict format.
+leveraging [PyGlossary](https://github.com/ilius/pyglossary/) to adapt it to multiple formats.
 
 Why is this?
 ------------
 
-Other Japanese-English Stardict dictionaries online lack
-[pitch accent](https://en.wikipedia.org/wiki/Japanese_pitch_accent)
-and example sentences, aren't updated regularly and aren't easy to customize or extend.
-This is generated using a Python script and the latest JMDict data,
-making it simple to keep up to date or customize.
+I made this because I was not satisfied with the existing state of JMDict-based dictionaries, which tend to omit
+esesential information such as pitch accent, not be available in the formats I needed, or use outdated versions
+of JMDict data.
+
+- Currently available formats are **Stardict** (used by KOReader) and **slob** (used by Aard 2 and OSS-Dict).
+I may add support for more formats as I need them, otherwise pull requests are welcome.
+
+- Includes pitch accent and supports lookup of inflected words.
+
+- Optionally includes example sentences from the Tatoeba database.
+
+- Built from up-to-date JMDict data with a Python script.
 
 Screenshots
 -----------
@@ -35,7 +40,7 @@ Screenshots
 Download
 --------
 
-Coming soon™️
+Will be available as soon as I figure out GitHub Actions.
 
 Build
 -----
@@ -55,6 +60,12 @@ You can change the variables in the `Makefile`
 to customize things like the number of example sentences
 per entry, or whether to include pitch accent.
 
+To do
+-----
+
+- Furigana in example sentences
+- Kanji dictionary
+
 
 Credits
 -------
@@ -65,4 +76,4 @@ Credits
 * John Mettraux for his [EDICT2 Japanese-English Kindle dictionary](https://github.com/jmettraux/edict2-kindle)
 * Choplair-network for their [Nihongo conjugator](http://www.choplair.org/?Nihongo%20conjugator)
 * javdejong for the [pronunciation data and the parser](https://github.com/javdejong/nhk-pronunciation)
-* mifunetoshiro for the [additional pronunciation data](https://github.com/mifunetoshiro/kanjium/blob/main/data/source_files/raw/accents.txt)
+* mifunetoshiro for the [additional pronunciation data] (https://github.com/mifunetoshiro/kanjium/blob/main/data/source_files/raw/accents.txt)

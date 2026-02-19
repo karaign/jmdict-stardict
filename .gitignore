@@ -15,3 +15,5 @@ kindlegen
 /venv
 /out
 __pycache__/
+screenshots/.DS_Store
+JMdict_e
