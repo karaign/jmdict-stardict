@@ -42,6 +42,9 @@ MAX_ENTRIES = sys.maxsize
 
 XML_ELEMENT_START, XML_ELEMENT_END, XML_CHARACTER_DATA, XML_EOF = range(4)
 
+# Supported formats
+FORMATS = ['stardict', 'slob']
+
 
 class XmlToken:
     def __init__(self, type, name_or_data, attrs=None, line=None, column=None):
@@ -511,6 +514,14 @@ def get_args():
         default=False,
         help="If this flag is set additional entry information wil be added to the dictionaries specified with -d.",
     )
+    arg_parser.add_argument(
+        "-f",
+        "--format",
+        action="store",
+        choices=FORMATS,
+        default="stardict",
+        help="Choose which format to output the dictionary in."
+    )
     return arg_parser.parse_args()
 
 
@@ -539,6 +550,8 @@ def main():
                 f"Sentences added: {str(examples.addExamples(not args.all_sentences, args.sentences))}\n"
             )
 
+    fmt = args.format
+
     if args.dictionary.create_jmdict:
         sys.stderr.write("Creating files for JMdict...\n")
         write_index(
@@ -548,6 +561,7 @@ def main():
             Glossary(),
             default_index=VOCAB_INDEX,
             add_entry_info=args.info,
+            format=fmt
         )
 
     if args.dictionary.create_jmnedict or args.dictionary.create_combined:
@@ -565,6 +579,7 @@ def main():
             Glossary(),
             default_index=NAME_INDEX,
             add_entry_info=args.info,
+            format=fmt
         )
 
     if args.dictionary.create_combined:
@@ -576,6 +591,7 @@ def main():
             Glossary(),
             default_index=None,
             add_entry_info=args.info,
+            format=fmt
         )
 
 

@@ -127,7 +127,7 @@ class Entry:
                 for inflgrp_name, inflgrp_values in list(ortho.inflgrps.items()):
                     if reading in inflgrp_values:
                         inflgrp_values.discard(reading)
-                        if not inflgrp:
+                        if not reading:
                             del ortho.inflgrps[inflgrp_name]
 
 
@@ -155,6 +155,7 @@ def write_index(
     respect_re_restr=True,
     default_index=VOCAB_INDEX,
     add_entry_info=True,
+    format="stardict"
 ):
 
     # Sort entries alphabetically
@@ -245,9 +246,13 @@ def write_index(
     glossary.setInfo('version', date.today().isoformat())
     glossary.setInfo('wordcount', str(len(entries)))
 
-    output_dir = f'./out/{dictionary_file_name}'
+    output_dir = f'./out/{dictionary_file_name}-{format}'
     makedirs(output_dir, exist_ok=True)
 
-    glossary.write(f'{output_dir}/{dictionary_file_name}.ifo', format='StardictMergeSyns')
+    if format == 'stardict':
+        glossary.write(f'{output_dir}/{dictionary_file_name}.ifo', format='StardictMergeSyns')
+    elif format == 'slob':
+        glossary.write(f'{output_dir}/{dictionary_file_name}.slob', format='aard2_slob')
+
     copy('style.css', f'{output_dir}/{dictionary_file_name}.css')
 

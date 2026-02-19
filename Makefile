@@ -3,7 +3,7 @@ PYTHON := $(VENV_DIR)/bin/python
 ACTIVATE := source $(VENV_DIR)/bin/activate
 
 # Sets the max sentences per entry
-SENTENCES ?= 5
+SENTENCES ?= 3
 
 # This flag determines wheter only good and verified sentences are used in the
 # dictionary. Set it to TRUE if you only want those sentences.
@@ -15,6 +15,7 @@ PRONUNCIATIONS ?= TRUE
 # If true adds additional information to entries. The combined dictionary ignores this flag due to size constraints
 ADDITIONAL_INFO ?= TRUE
 
+FORMAT ?= stardict
 
 ifeq ($(PRONUNCIATIONS), TRUE)
 	FLAGS += -p
@@ -50,19 +51,19 @@ jpn_indices.tar.bz2:
 
 jmdict: venv JMdict_e.gz sentences.tar.bz2 jpn_indices.tar.bz2
 ifeq ($(ONLY_CHECKED_SENTENCES), TRUE)
-	$(PYTHON) jmdict.py -s $(SENTENCES) -d j $(FLAGS)
+	$(PYTHON) jmdict.py -f $(FORMAT) -s $(SENTENCES) -d j $(FLAGS)
 else
-	$(PYTHON) jmdict.py -a -s $(SENTENCES) -d j $(FLAGS)
+	$(PYTHON) jmdict.py -f $(FORMAT) -a -s $(SENTENCES) -d j $(FLAGS)
 endif
 
 jmnedict: venv JMnedict.xml.gz style.css JMnedict-Frontmatter.html
-	$(PYTHON) jmdict.py -d n $(FLAGS)
+	$(PYTHON) jmdict.py -f $(FORMAT) -d n $(FLAGS)
 
 combined: venv JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2
 	if [ $(SENTENCES) -gt 2 ]; then \
-		$(PYTHON) jmdict.py -s 2 -d c ; \
+		$(PYTHON) jmdict.py -f $(FORMAT) -s 2 -d c ; \
 	else  \
-		$(PYTHON) jmdict.py -s $(SENTENCES) -d c ; \
+		$(PYTHON) jmdict.py -f $(FORMAT) -s $(SENTENCES) -d c ; \
 	fi
 
 clean:

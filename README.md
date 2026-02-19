@@ -65,6 +65,7 @@ To do
 
 - Furigana in example sentences
 - Kanji dictionary
+- Better build script
 
 
 Credits
